@@ -49,20 +49,36 @@ parser SwitchIngressParser(packet_in pkt,
     /* Intrinsic */
     out ingress_intrinsic_metadata_t ig_intr_md)
 {
+    // instancia o parser de hardware
     TofinoIngressParser() tofino_parser;
 
     state start {
+        // manda o tofino extrair os metadados fisicos primeiro
         tofino_parser.apply(pkt, ig_intr_md);
+
         transition parse_ethernet;
     }
 
     state parse_ethernet {
+
+        // a gente precisa inicializar nosso struc com 0s, pq pode ter lixo
         meta = {0, 0, 0, 0, 0};
-        pkt.extract(hdr.ethernet);
+
+        pkt.extract(hdr.ethernet); //extrai a camada Ethernet
         /* DICA: utilizar transition select */
-	transition select(hdr.secret) {
+
+    // cara eu mudei o secret pq a gente ainda esta no parser de ethernet, ele precisa identificar primeiro o nosso protocolo
+	transition select(hdr.ethernet.ether_type) {
+        16w0x2024: parse_secret;
 		default: accept;
-	}
+	    }
+    }
+
+    state parse_secret{
+        // agora o switch vai pegar a mensagem guardar nas variaveis
+        pkt.extract(hdr.secret);
+
+        // fim da extracao. Envia dados para o Ingress Pipeline (onde fica os regs)
         transition accept;
     }
 }
