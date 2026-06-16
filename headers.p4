@@ -2,7 +2,6 @@
     #define _HEADERS_
 
 #include <core.p4>
-#include <v1model.p4>
 
 #if __TARGET_TOFINO__ == 3
 #include <t3na.p4>
@@ -23,21 +22,17 @@ header ethernet_h {
 
 header secret_msg_t{
     bit<8> msg_type; // precisamos desse campo para decidir se a mensagem vai gravar o token, ou so carregar dados
-    struct secret_t token;
-}
-
-
-struct header_t {
-    ethernet_h ethernet;
-    struct secret_msg_t secret;
-}
-
-// Variáveis metadados auxiliares, caso ache necessário utilizá-las
-struct secret_t {
     bit<32> secret1;
     bit<32> secret2;
     bit<32> secret3;
     bit<32> secret4;
 }
+
+
+struct header_t {
+    ethernet_h ethernet;
+    secret_msg_t secret;
+}
+
 
 #endif /* _HEADERS_ */

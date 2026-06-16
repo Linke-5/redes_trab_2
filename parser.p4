@@ -61,15 +61,12 @@ parser SwitchIngressParser(packet_in pkt,
 
     state parse_ethernet {
 
-        // a gente precisa inicializar nosso struc com 0s, pq pode ter lixo
-        meta = {0, 0, 0, 0, 0};
-
         pkt.extract(hdr.ethernet); //extrai a camada Ethernet
         /* DICA: utilizar transition select */
 
     // cara eu mudei o secret pq a gente ainda esta no parser de ethernet, ele precisa identificar primeiro o nosso protocolo
 	transition select(hdr.ethernet.ether_type) {
-        16w0x2024: parse_secret;
+        16w0x2024: parse_secret; 
 		default: accept;
 	    }
     }
@@ -118,7 +115,6 @@ parser SwitchEgressParser(packet_in pkt,
     }
 
     state parse_ethernet {
-        meta = {0, 0, 0, 0, 0};
         pkt.extract(hdr.ethernet);
         transition accept;
     }
