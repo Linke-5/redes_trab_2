@@ -21,12 +21,6 @@ header ethernet_h {
     bit<16> ether_type;
 }
 
-
-struct header_t {
-    ethernet_h ethernet;
-    struct secret_t secret;
-}
-
 // Variáveis metadados auxiliares, caso ache necessário utilizá-las
 struct secret_t {
     bit<32> secret1;
@@ -34,5 +28,24 @@ struct secret_t {
     bit<32> secret3;
     bit<32> secret4;
 }
+
+header secret_msg_t{
+    bit<8> msg_type; // campo para mudar a senha
+    secret_t token;
+}
+
+struct header_t {
+    ethernet_h ethernet;
+    secret_msg_t secret;
+}
+
+struct metadata_t {
+    bit<32> aux1;
+    bit<32> aux2;
+    bit<32> aux3;
+    bit<32> aux4;
+    bit<32> aux5;
+}
+
 
 #endif /* _HEADERS_ */
