@@ -25,7 +25,6 @@ try:
 	porta = sys.argv[1:][1][0]
 	if (modo == '-send'):
 		porta_saida = sys.argv[1:][2][0]
-	print(modo, porta, porta_saida)
 except (IndexError):
 	print("Insira um modo de execução: escuta ou escrita, e quais as portas.")
 	print("Para escutar: 'sudo python3 agir_tofino.py -listen (nome da porta)'")
@@ -77,7 +76,6 @@ elif (modo == '-send'):
 	mensagem = input("Digite a mensagem: ")	
 
 	print("Criando pacote... ")
-	print(porta)
 	INTERFACE_ORIGEM = interface_virtual(porta)
 
 	pacote = ( Ether(dst="00:00:00:00:00:0" + porta_saida, type=ETHER_TYPE) / 
